@@ -8,13 +8,7 @@ apoio, e referências bibliográficas.
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import streamlit as st
-
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-ARTIGO_PDF = BASE_DIR / "offline_assets" / "artigo_salva_multidominio.pdf"
 
 
 # ---------------------------------------------------------------------------
@@ -36,28 +30,11 @@ st.markdown("---")
 
 st.header("Descrição conceitual do modelo")
 
-st.success(
-    "📄 **Artigo de origem do modelo.** A formulação da Equação de Salva "
-    "Multidomínio implementada neste aplicativo foi apresentada em: "
-    "Ferreira Filho, A.; Araujo, T. M. P. de C. (2026). *Modelagem "
-    "Heterogênea Multidomínio do Combate Naval por Equações de Salva: "
-    "Aplicações para o Dimensionamento de Força com Foco na Defesa de "
-    "Infraestruturas Críticas do Poder Marítimo*. Centro de Desenvolvimento "
-    "Doutrinário de Guerra Naval (CDDGN), Niterói/RJ."
+st.info(
+    "📄 **Evolução em desenvolvimento.** A Equação de Salva Multidomínio é "
+    "uma evolução em desenvolvimento, cujo artigo está em desenvolvimento e "
+    "em avaliação para futura publicação."
 )
-
-if ARTIGO_PDF.exists():
-    st.download_button(
-        label="Baixar o artigo completo (.pdf)",
-        data=ARTIGO_PDF.read_bytes(),
-        file_name="artigo_salva_multidominio.pdf",
-        mime="application/pdf",
-    )
-else:
-    st.warning(
-        "Arquivo do artigo ainda não encontrado. "
-        "Adicione o arquivo em `offline_assets/artigo_salva_multidominio.pdf`."
-    )
 
 st.markdown(
     """
@@ -75,10 +52,7 @@ st.markdown(
       artilharia costeira e minas costeiras;
     - **cibernético-eletromagnético** (X) — efeitos cibernéticos e
       de guerra eletrônica, decompostos em quatro sub-tipos
-      funcionais (C2, sensores, armas e logística). O artigo de
-      origem denota este domínio por *y*; o aplicativo e o pacote
-      `naval_salvo` adotam **X**, preservando o conjunto canônico
-      D = {S, U, A, C, X}.
+      funcionais (C2, sensores, armas e logística).
 
     A interação entre domínios é mediada por uma **matriz de
     admissibilidade** 5×5, que codifica em três níveis quais pares
@@ -110,19 +84,12 @@ st.markdown(
     simultâneo**: a cada salva, os dois lados calculam suas perdas com
     base no estado pré-salva e aplicam o resultado em conjunto. Esta é
     a convenção adotada por Hughes (1995), Johns-Pilnick-Hughes (2001)
-    e Armstrong (2005), e é também o alcance do artigo de origem, que
-    cobre o caso determinístico simultâneo.
+    e Armstrong (2005).
 
     A variante de **trocas sequenciais** (Armstrong 2014) — em que o
     fogo de retorno é executado apenas pelos sobreviventes da primeira
     salva — está implementada na página **Salva Estocástica**, junto
-    com a versão estocástica do modelo (Armstrong 2005). Nesse ponto o
-    aplicativo avança além do artigo de origem, que indica ambas as
-    extensões como trabalho futuro.
-
-    A dedução completa da formulação, a justificativa das escolhas de
-    modelagem e o estudo de caso que a acompanha estão no artigo de
-    origem, disponível para download no início desta página.
+    com a versão estocástica do modelo (Armstrong 2005).
     """
 )
 
@@ -262,14 +229,6 @@ st.markdown(
 
     **Trabalho próprio do autor**
 
-    - Ferreira Filho, A.; Araujo, T. M. P. de C. (2026). Modelagem
-      Heterogênea Multidomínio do Combate Naval por Equações de Salva:
-      Aplicações para o Dimensionamento de Força com Foco na Defesa de
-      Infraestruturas Críticas do Poder Marítimo. Centro de
-      Desenvolvimento Doutrinário de Guerra Naval (CDDGN), Niterói/RJ.
-      **Artigo que apresenta a formulação implementada neste
-      aplicativo**; o texto completo está disponível para download no
-      início desta página.
     - Araujo, T. M. P. de C.; Ferreira Filho, A.; Santos, M. dos;
       Gomes, C. F. S.; Fróes, B. E. (2025). Apresentação de um
       aplicativo web para auxílio no cálculo de equações de salva.

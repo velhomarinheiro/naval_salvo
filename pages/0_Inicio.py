@@ -8,13 +8,7 @@ páginas acessíveis pelo menu lateral.
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import streamlit as st
-
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-ARTIGO_PDF = BASE_DIR / "offline_assets" / "artigo_salva_multidominio.pdf"
 
 
 # ---------------------------------------------------------------------------
@@ -82,37 +76,16 @@ st.markdown(
     Salva Multidomínio**, que estende as formulações clássicas para
     cinco domínios — superfície, subsuperfície, ar, costa e cibernético —
     com uma matriz de admissibilidade entre domínios e um modulador
-    cibernético multiplicativo. A formulação está descrita no artigo
-    *Modelagem Heterogênea Multidomínio do Combate Naval por Equações
-    de Salva*, de Ferreira Filho e Araujo (2026), que é a referência de
-    origem do modelo implementado aqui e cujo texto completo pode ser
-    baixado logo abaixo. A extensão está descrita em maior detalhe na
-    aba **Sobre**.
+    cibernético multiplicativo. Esta extensão está descrita em maior
+    detalhe na aba **Sobre**.
     """
 )
 
-st.success(
-    "📄 **Artigo de referência.** A Equação de Salva Multidomínio "
-    "implementada neste aplicativo foi apresentada em: Ferreira Filho, A.; "
-    "Araujo, T. M. P. de C. (2026). *Modelagem Heterogênea Multidomínio do "
-    "Combate Naval por Equações de Salva: Aplicações para o Dimensionamento "
-    "de Força com Foco na Defesa de Infraestruturas Críticas do Poder "
-    "Marítimo*. Centro de Desenvolvimento Doutrinário de Guerra Naval "
-    "(CDDGN), Niterói/RJ."
+st.info(
+    "📄 **Evolução em desenvolvimento.** A Equação de Salva Multidomínio é "
+    "uma evolução em desenvolvimento, cujo artigo está em desenvolvimento e "
+    "em avaliação para futura publicação."
 )
-
-if ARTIGO_PDF.exists():
-    st.download_button(
-        label="Baixar o artigo completo (.pdf)",
-        data=ARTIGO_PDF.read_bytes(),
-        file_name="artigo_salva_multidominio.pdf",
-        mime="application/pdf",
-    )
-else:
-    st.warning(
-        "Arquivo do artigo ainda não encontrado. "
-        "Adicione o arquivo em `offline_assets/artigo_salva_multidominio.pdf`."
-    )
 
 st.info(
     "💡 **Sobre a interpretação dos resultados.** Cada simulação "
