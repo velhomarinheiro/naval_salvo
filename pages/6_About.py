@@ -8,13 +8,7 @@ support, and bibliographic references.
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import streamlit as st
-
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-ARTIGO_PDF = BASE_DIR / "offline_assets" / "artigo_salva_multidominio.pdf"
 
 
 # ---------------------------------------------------------------------------
@@ -36,28 +30,11 @@ st.markdown("---")
 
 st.header("Conceptual description of the model")
 
-st.success(
-    "📄 **Source paper for the model.** The formulation of the "
-    "Multi-Domain Salvo Equation implemented in this application was "
-    "presented in: Ferreira Filho, A.; Araujo, T. M. P. de C. (2026). "
-    "*Modelagem Heterogênea Multidomínio do Combate Naval por Equações de "
-    "Salva: Aplicações para o Dimensionamento de Força com Foco na Defesa "
-    "de Infraestruturas Críticas do Poder Marítimo*. Naval Warfare Doctrine "
-    "Development Centre (CDDGN), Niterói/RJ, Brazil."
+st.info(
+    "📄 **Work in progress.** The Multi-Domain Salvo Equation is an "
+    "evolution under development, whose paper is being written and is "
+    "under review for future publication."
 )
-
-if ARTIGO_PDF.exists():
-    st.download_button(
-        label="Download the full paper (.pdf, in Portuguese)",
-        data=ARTIGO_PDF.read_bytes(),
-        file_name="artigo_salva_multidominio.pdf",
-        mime="application/pdf",
-    )
-else:
-    st.warning(
-        "Paper file not found yet. "
-        "Add the file at `offline_assets/artigo_salva_multidominio.pdf`."
-    )
 
 st.markdown(
     """
@@ -75,9 +52,7 @@ st.markdown(
       coastal artillery, and coastal mines;
     - **cyber-electromagnetic** (X) — cyber and electronic warfare effects,
       decomposed into four functional sub-types
-      (C2, sensors, weapons, and logistics). The source paper denotes
-      this domain by *y*; the application and the `naval_salvo` package
-      use **X**, preserving the canonical set D = {S, U, A, C, X}.
+      (C2, sensors, weapons, and logistics).
 
     The interaction between domains is mediated by a **5×5 admissibility
     matrix**, which encodes at three levels which attacker-defender pairs
@@ -106,19 +81,12 @@ st.markdown(
     pulsed**: at each salvo, both sides calculate their losses based on
     the pre-salvo state and apply the result jointly. This is the
     convention adopted by Hughes (1995), Johns-Pilnick-Hughes (2001),
-    and Armstrong (2005), and it is also the scope of the source paper,
-    which covers the simultaneous deterministic case.
+    and Armstrong (2005).
 
     The **sequential exchange** variant (Armstrong 2014) — in which
     return fire is delivered only by the survivors of the first salvo —
     is implemented on the **Stochastic Salvo** page, alongside the
-    stochastic version of the model (Armstrong 2005). On this point the
-    application goes beyond the source paper, which lists both
-    extensions as future work.
-
-    The full derivation of the formulation, the rationale behind the
-    modelling choices, and the accompanying case study are available in
-    the source paper, downloadable at the top of this page.
+    stochastic version of the model (Armstrong 2005).
     """
 )
 
@@ -257,16 +225,6 @@ st.markdown(
 
     **Author's own work**
 
-    - Ferreira Filho, A.; Araujo, T. M. P. de C. (2026). Modelagem
-      Heterogênea Multidomínio do Combate Naval por Equações de Salva:
-      Aplicações para o Dimensionamento de Força com Foco na Defesa de
-      Infraestruturas Críticas do Poder Marítimo [Heterogeneous
-      Multi-Domain Modelling of Naval Combat by Salvo Equations:
-      Applications to Force Sizing Focused on the Defence of Critical
-      Maritime Power Infrastructure]. Naval Warfare Doctrine Development
-      Centre (CDDGN), Niterói/RJ, Brazil. **The paper presenting the
-      formulation implemented in this application**; the full text is
-      downloadable at the top of this page.
     - Araujo, T. M. P. de C.; Ferreira Filho, A.; Santos, M. dos;
       Gomes, C. F. S.; Fróes, B. E. (2025). Presentation of a web
       application to assist in calculating salvo equations.

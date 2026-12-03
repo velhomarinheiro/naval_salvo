@@ -8,13 +8,7 @@ accessible from the sidebar menu.
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import streamlit as st
-
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-ARTIGO_PDF = BASE_DIR / "offline_assets" / "artigo_salva_multidominio.pdf"
 
 
 # ---------------------------------------------------------------------------
@@ -81,38 +75,16 @@ st.markdown(
     Salvo Equation**, which extends the classical formulations to five
     domains — surface, subsurface, air, coastal, and cyber — with a
     cross-domain admissibility matrix and a multiplicative cyber
-    modulator. The formulation is described in the paper *Modelagem
-    Heterogênea Multidomínio do Combate Naval por Equações de Salva*
-    (Heterogeneous Multi-Domain Modelling of Naval Combat by Salvo
-    Equations), by Ferreira Filho and Araujo (2026), which is the source
-    reference for the model implemented here and whose full text can be
-    downloaded just below. The extension is described in greater detail
-    on the **About** page.
+    modulator. This extension is described in greater detail on the
+    **About** page.
     """
 )
 
-st.success(
-    "📄 **Reference paper.** The Multi-Domain Salvo Equation implemented "
-    "in this application was presented in: Ferreira Filho, A.; Araujo, "
-    "T. M. P. de C. (2026). *Modelagem Heterogênea Multidomínio do Combate "
-    "Naval por Equações de Salva: Aplicações para o Dimensionamento de "
-    "Força com Foco na Defesa de Infraestruturas Críticas do Poder "
-    "Marítimo*. Naval Warfare Doctrine Development Centre (CDDGN), "
-    "Niterói/RJ, Brazil."
+st.info(
+    "📄 **Work in progress.** The Multi-Domain Salvo Equation is an "
+    "evolution under development, whose paper is being written and is "
+    "under review for future publication."
 )
-
-if ARTIGO_PDF.exists():
-    st.download_button(
-        label="Download the full paper (.pdf, in Portuguese)",
-        data=ARTIGO_PDF.read_bytes(),
-        file_name="artigo_salva_multidominio.pdf",
-        mime="application/pdf",
-    )
-else:
-    st.warning(
-        "Paper file not found yet. "
-        "Add the file at `offline_assets/artigo_salva_multidominio.pdf`."
-    )
 
 st.info(
     "💡 **On interpreting results.** Each simulation produces a "
